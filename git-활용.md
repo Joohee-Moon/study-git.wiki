@@ -140,16 +140,45 @@ feature/test 브랜치를 develop 브랜치에서 생성하였고, 생성한 시
 관리하는 브랜치가 많아지고 커밋이 쌓일수록, merge에 merge를 하여 merge 커밋이 많아지고, 히스토리를 한눈에 파악하기가 어려워진다. 
 
 #### 5.3. pull --rebase
-특정 브랜치에서 협업 중에 내 로컬 브랜치에서 변경 사항을 반영하여 push를 하려고 시도했는데, pull을 받으라는 메시지와 함께 push가 되지 않을 때가 있다. 이 때 pull을 하게 되면 3-ways merge가 발생하여 아래와 같은 merge 커밋이 생긴다.
+특정 브랜치에서 협업 중에, 로컬 브랜치의 변경사항을 원격 저장소 브랜치에 push 했는데, pull 받으라는 메시지와 함께 push가 실패할 때가 있다. 
+
+이는 원격 저장소 브랜치에 다른 작업자가 먼저 push를 했기 때문에 발생한다. 이 때 pull을 하게 되면 3-ways merge가 발생하여 아래와 같은 merge 커밋이 생긴다.
 
 ```
-Merge remote-tracking branch 'origin/develop' into develop
+Merge remote-tracking branch 'origin/develop' into develop // 예) develop 브랜치
 ```
 
-아직 원격저장소에 push 하지 않은 로컬 브랜치의 변경 사항을 원격 저장소의 브랜치 기준으로 rebase하여 커밋 순서를 맞춘 다음 원격 저장소에 올리는 습관을 가지면 히스토리 파악이 용이한 선형화 된 저장소 관리를 할 수 있다.
+이 때, 원격저장소와 같은 브랜치에서 아래처럼 입력하면 3-ways merge가 발생하지 않고, 원격저장소 브랜치의 변경사항을 pull 받은 후 내 로컬 브랜치의 변경사항을 원격 저장소 마지막 커밋 이후의, 새로운 커밋으로 만들어준다.
 
 ```
 $ git pull --rebase
 ```
 
+아직 원격저장소에 push 하지 않은 로컬 브랜치의 변경 사항을 원격 저장소의 브랜치 기준으로 rebase하여 커밋 순서를 맞춘 다음 원격 저장소에 올리는 습관을 가지면 히스토리 파악이 용이한 선형화 된 저장소 관리를 할 수 있다.
 
+## reflog
+reset을 하면 커밋 히스토리에서 커밋이 사라지기도 한다. head가 가리키는 커밋이 바뀔 때마다 git은 자동으로 그 커밋이 무엇인지 기록한다. 이것을 reflog라고 한다. 
+
+```
+$ git reflog
+c2e3326 HEAD@{0}: rebase finished: returning to refs/heads/develop
+c2e3326 HEAD@{1}: rebase: rebase_5
+6fa5d93 HEAD@{2}: rebase: checkout feature/rebase
+b1d8083 HEAD@{3}: reset: moving to b1d8083
+a8f77f4 HEAD@{4}: merge feature/rebase: Merge made by the 'recursive' strategy.
+b1d8083 HEAD@{5}: commit: rebase_5
+2bb906a HEAD@{6}: checkout: moving from feature/rebase to develop
+...
+```
+
+내가 했던 명령에 대한 커밋 id와 HEAD@{n} , stash 명령처럼 스택 방식으로 동작한다. 이를 활용해서 내가 원하는 지점으로 얼마든지 이동할 수 있다.
+
+reflog는 커밋 히스토리에서 확인되지 않는 지점으로 이동하고 싶을 때 매우 유용하다. reflog가 업데이트되는 내역은 다음과 같다.
+
+* clone 
+* push
+* commit
+* branch
+* rebase
+* reset, revert
+* checkout 
