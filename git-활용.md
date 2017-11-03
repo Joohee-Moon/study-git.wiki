@@ -12,6 +12,14 @@ $ git config --global alias.lb 'log --color --graph --pretty=format:'%Cred%h%Cre
 ```
 - 참고 : https://git-scm.com/book/ko/v1/Git%EC%9D%98-%EA%B8%B0%EC%B4%88-%ED%8C%81%EA%B3%BC-%ED%8A%B8%EB%A6%AD#Git-Alias
 
+## stash
+작업 디렉토리와 인덱스의 현재 상태를 안전하게 저장해둘 수 있는 명령이다. 진행 중이던 작업 내용을 커밋하기 애매한 상황에 git stash로 저장해두고, 다른 브랜치로 이동하여 작업한 뒤에 다시 돌아와 복구하여 작업을 이어나갈 수 있다. 
+
+```
+$ git stash
+```
+
+
 ## 히스토리 수정하기
 
 ### 1. commit --amend
@@ -171,7 +179,7 @@ b1d8083 HEAD@{5}: commit: rebase_5
 ...
 ```
 
-내가 했던 명령에 대한 커밋 id와 HEAD@{n} , stash 명령처럼 스택 방식으로 동작한다. 이를 활용해서 내가 원하는 지점으로 얼마든지 이동할 수 있다.
+내가 했던 명령에 대한 커밋 id와 HEAD@{n} 가 표시되고, stash 명령처럼 스택 방식으로 동작한다. 이를 활용해서 내가 원하는 지점으로 얼마든지 이동할 수 있다.
 
 reflog는 커밋 히스토리에서 확인되지 않는 지점으로 이동하고 싶을 때 매우 유용하다. reflog가 업데이트되는 내역은 다음과 같다.
 
